@@ -1,9 +1,11 @@
+
 import signal
-import sys
 import time
+
 
 # Variable para controlar si se debe detener
 app_running = True
+
 
 def graceful_shutdown(signum, frame):
     """
@@ -14,8 +16,10 @@ def graceful_shutdown(signum, frame):
     print("\n⏹️  Señal de cierre recibida. Cerrando app limpiamente...")
     app_running = False
 
+
 # Registra la función para escuchar SIGTERM
 signal.signal(signal.SIGTERM, graceful_shutdown)
+
 # También escucha Ctrl+C (SIGINT) en desarrollo
 signal.signal(signal.SIGINT, graceful_shutdown)
 
